@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small Basic Quiz</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:linear-gradient(135deg,#1e3c72,#2a5298);min-height:100vh;display:flex;align-items:center;justify-content:center;color:#222}
+.card{background:#fff;width:min(680px,94vw);border-radius:20px;padding:28px;box-shadow:0 12px 40px #0006}
+h1{margin:0 0 6px;color:#1e3c72}.sub{color:#666;margin-bottom:18px}
+.bar{height:10px;background:#e3e8f0;border-radius:6px;overflow:hidden;margin-bottom:8px}.bar i{display:block;height:100%;width:0;background:#4caf50;transition:.3s}
+.top{display:flex;justify-content:space-between;font-weight:600;color:#555;margin-bottom:14px}
+.q{font-size:1.4rem;font-weight:700;margin:10px 0 18px}
+button.opt{display:block;width:100%;text-align:left;font-size:1.15rem;padding:16px 18px;margin:10px 0;border:3px solid #cfd8e8;background:#f7f9fd;border-radius:14px;cursor:pointer;transition:.15s}
+button.opt:hover:not(:disabled){border-color:#2a5298;transform:translateY(-2px)}
+button.opt{color:#222}button.opt:disabled{color:#222;cursor:default}button.opt.ok{background:#d6f5dc;border-color:#2e9e45}button.opt.bad{background:#fde0e0;border-color:#d33}
+.fb{min-height:28px;font-weight:700;margin:8px 0}
+.next,.start{font-size:1.1rem;padding:12px 28px;border:0;border-radius:12px;background:#2a5298;color:#fff;cursor:pointer;margin-top:8px}
+.big{font-size:3rem;text-align:center;margin:10px}.center{text-align:center}
+code{background:#eef;padding:2px 6px;border-radius:5px}
+.sig{margin-top:18px;text-align:center;color:#888;font-size:.9rem}
+</style></head><body><div class="card" id="app"></div>
+<script>
+var Q=[
+["What does <code>GraphicsWindow.BackgroundColor = \"blue\"</code> do?","Makes the window background blue","Prints the word blue"],
+["What is the text window?","The black console screen","The drawing screen"],
+["What does <code>WriteLine</code> do?","Prints a sentence on the screen","Waits for the user to type"],
+["What does <code>TextWindow.Read()</code> do?","Waits for the user to type and press Enter","Changes the background color"],
+["Where is the user's answer stored?","In a variable","In the graphics window"],
+["What is a variable like?","A labeled box that holds a value","A button on the screen"],
+["What is the variable in line 4 called?","name","age"],
+["What question does line 6 print?","How old are you?","What is your name?"],
+["What is the variable in line 7 called?","age","name"],
+["How many questions does the program ask, and how many variables does it use?","Two questions, two variables","One question, two variables"]];
+var i=0,score=0,app=document.getElementById('app');
+function start(){i=0;score=0;app.innerHTML='<div class="center"><div class="big">💻</div><h1>Small Basic Quiz</h1><p class="sub">10 questions. Choose A or B.</p><button class="start" onclick="show()">Start</button></div><div class="sig">Mr.Taha Sedek</div>'}
+function show(){var q=Q[i],o=[[q[1],1],[q[2],0]];if(Math.random()<.5)o.reverse();
+var h='<div class="top"><span>Question '+(i+1)+' / 10</span><span>Score: '+score+'</span></div><div class="bar"><i style="width:'+(i*10)+'%"></i></div><div class="q">'+q[0]+'</div>';
+o.forEach(function(x,k){h+='<button class="opt" data-c="'+x[1]+'" onclick="pick(this)">'+'AB'[k]+') '+x[0]+'</button>'});
+app.innerHTML=h+'<div class="fb" id="fb"></div><div id="nx"></div><div class="sig">Mr.Taha Sedek</div>'}
+function pick(b){var all=document.querySelectorAll('.opt');all.forEach(function(x){x.disabled=true;if(x.dataset.c=='1')x.classList.add('ok')});
+var ok=b.dataset.c=='1';if(ok)score++;else b.classList.add('bad');
+document.getElementById('fb').textContent=ok?'✅ Correct!':'❌ Not quite. The green answer is correct.';
+document.getElementById('nx').innerHTML='<button class="next" onclick="nxt()">'+(i==9?'See result':'Next ➜')+'</button>'}
+function nxt(){i++;if(i<10)show();else end()}
+function end(){var e=score>=9?'🏆':score>=6?'🎉':'💪';app.innerHTML='<div class="center"><div class="big">'+e+'</div><h1>Your score: '+score+' / 10</h1><div class="bar"><i style="width:'+score*10+'%"></i></div><button class="start" onclick="start()">Play again</button></div><div class="sig">Mr.Taha Sedek</div>'}
+start();
+</script></body></html>
